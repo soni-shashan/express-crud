@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="1" style="border-collapse: collapse;">
+        <tr>
+            <th style="padding: 5px;">Product Name</th>
+            <th style="padding: 5px;">Product Description</th>
+            <th style="padding: 5px;">Product Price</th>
+            <th style="padding: 5px;">Actions</th>
+        </tr>
+    <% if(products.length === 0) { %>
+        <tr>
+            <td colspan="3">No products available</td>
+        </tr>
+    <% } %>
+    <% for(var i=0;i<products.length;i++) {%>
+        <% if(products[i].name && products[i].description && products[i].price) { %>
+            <tr>
+                <td style="padding: 5px;"><%= products[i].name %></td>
+                <td style="padding: 5px;"><%= products[i].description %></td>
+                <td style="padding: 5px;"><%= products[i].price %></td>
+                <td style="padding: 5px;">
+                    <a href="/edit-product/<%= products[i]._id %>">Edit</a>
+                    <a href="/delete-product/<%= products[i]._id %>">Delete</a>
+                </td>
+            </tr>
+        <% } %>
+    <%}%>   
+    </table>
+
+
+</body>
+</html>
